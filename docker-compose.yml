@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  air-questions-feed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: air-questions-feed:latest
+    container_name: air-questions-feed-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - air-sessions-data:/app/data/sessions
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+
+volumes:
+  air-sessions-data:
+    name: air-sessions-data

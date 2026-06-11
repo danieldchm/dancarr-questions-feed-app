@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI/R Questions Feed
 
-## Getting Started
+A high-performance, real-time Q&A platform tailored for presentations, conferences, and all-hands meetings. Designed with the **AI/R** (Avenue Code) visual identity, this application ensures efficient communication, clear legibility on large projectors, and interactive audience participation.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Real-time Q&A**: Participants can easily submit questions, vote on existing ones, and comment in real time.
+- **Bilingual Support**: Full UI translation toggling between Portuguese (PT) and English (EN) directly from the interface.
+- **Projector Mode (Admin Panel)**: 
+  - A highly legible, distraction-free view designed for projecting on big screens.
+  - Features real-time comments directly below the main highlighted question.
+  - Interactive floating emoji animations that pop up on the screen when participants react to a question.
+- **Smart Auto-Archiving ("Virada do Dia")**: Sessions have a 1-day lifecycle. After midnight (local server time), sessions are automatically locked and archived, ensuring fresh instances for new events.
+- **Secure Moderation**: 
+  - Session hosts set a passcode to manage questions (Answer, Delete, Clear All).
+  - Admins can fully delete an archived/active session to keep the server clean.
+- **Local JSON Data Store**: No external databases required. Everything is stored persistently in lightweight local JSON files, making it ultra-portable and Cloud Run ready.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 💻 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Pure CSS (High-performance, Custom CSS variables, Inter font for maximum legibility)
+- **Icons**: Lucide React
+- **Data Persistence**: Node.js `fs` module (Local JSON files)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js (v18 or higher)
+- npm
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Data Storage
+
+By default, session data is saved inside the `/data/sessions` folder at the root of the project. If you deploy this to a cloud environment (like Google Cloud Run), you can map a persistent volume to this directory, or change the directory by setting the `DATA_DIR` environment variable.
+
+## 📦 Deployment (GCP Cloud Run)
+
+This application is ready to be containerized and deployed to Google Cloud Run. A standard `Dockerfile` can be used to build the Next.js production server.
+
+1. Build the production application:
+   ```bash
+   npm run build
+   ```
+2. Start the production server:
+   ```bash
+   npm start
+   ```
+
+## 👥 Credits
+
+Developed and designed for AI/R by **Daniel Carrança · AI/R Avenue Code**.
